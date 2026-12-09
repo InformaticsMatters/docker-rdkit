@@ -166,6 +166,7 @@ RUN apt-get update &&\
   libboost-date-time$BOOST_VER\
   libboost-atomic$BOOST_VER\
   libboost-iostreams$BOOST_VER\
+  libexpat1\
   libfreetype6 &&\
   apt-get clean -y
 
@@ -213,6 +214,7 @@ RUN apt-get update &&\
  libboost-date-time$BOOST_VER\
  libboost-atomic$BOOST_VER\
  libboost-iostreams$BOOST_VER\
+ libexpat1\
  libfreetype6-dev &&\
  apt-get clean -y
 
