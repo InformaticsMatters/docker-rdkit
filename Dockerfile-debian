@@ -114,6 +114,7 @@ RUN apt-get update &&\
   libboost-thread$BOOST_VER\
   libboost-serialization$BOOST_VER\
   libboost-python$BOOST_VER\
+  libboost-numpy$BOOST_VER.0\
   libboost-regex$BOOST_VER\
   libboost-chrono$BOOST_VER\
   libboost-date-time$BOOST_VER\
@@ -132,7 +133,7 @@ RUN dpkg -i /tmp/RDKit-*.deb && rm -f /tmp/*.deb
 ENV RDBASE=/usr/share/RDKit
 
 # since the 2023 builds cpack seems to putting things under site-packages rather than dist-packages 
-ENV PYTHONPATH=/usr/lib/python3.9/site-packages
+ENV PYTHONPATH=/usr/lib/python3.13/site-packages
 
 WORKDIR /
 
@@ -275,6 +276,7 @@ RUN apt-get update &&\
  libboost-thread$BOOST_VER\
  libboost-serialization$BOOST_VER\
  libboost-python$BOOST_VER\
+ libboost-numpy$BOOST_VER.0\
  libboost-regex$BOOST_VER\
  libboost-chrono$BOOST_VER\
  libboost-date-time$BOOST_VER\
@@ -313,7 +315,7 @@ ENV PATH=$PATH:/usr/lib/postgresql/$POSTGRES_VER/bin
 RUN mkdir -p "$PGDATA" && chown -R postgres:postgres "$PGDATA" && chmod 777 "$PGDATA"
 VOLUME /var/lib/postgresql/data
 
-ENV PYTHONPATH=/usr/lib/python3.9/site-packages
+ENV PYTHONPATH=/usr/lib/python3.13/site-packages
 
 COPY docker-entrypoint-cartridge.sh /usr/local/bin/docker-entrypoint.sh
 RUN ln -s usr/local/bin/docker-entrypoint.sh / # backwards compat
