@@ -51,7 +51,9 @@ RUN apt-get update &&\
   postgresql-plpython3-$POSTGRES_VER\
   zip\
   unzip\
-  libfreetype6-dev &&\
+  libfreetype6-dev\
+  libcairo2-dev\
+  pkg-config &&\
   apt-get clean -y
 
 
@@ -74,6 +76,7 @@ RUN cmake -Wno-dev\
   -DRDK_INSTALL_INTREE=OFF\
   -DRDK_BUILD_INCHI_SUPPORT=ON\
   -DRDK_BUILD_AVALON_SUPPORT=ON\
+  -DRDK_BUILD_CAIRO_SUPPORT=ON\
   -DRDK_BUILD_PYTHON_WRAPPERS=ON\
   -DRDK_BUILD_SWIG_WRAPPERS=ON\
   -DRDK_BUILD_PGSQL=ON\
@@ -104,6 +107,7 @@ RUN apt-get update &&\
   python3\
   python3-dev\
   python3-numpy\
+  python3-pil\
   python3-pip\
   python3-setuptools\
   python3-wheel\
@@ -114,6 +118,7 @@ RUN apt-get update &&\
   libboost-thread$BOOST_VER\
   libboost-serialization$BOOST_VER\
   libboost-python$BOOST_VER\
+  libboost-numpy$BOOST_VER.0\
   libboost-regex$BOOST_VER\
   libboost-chrono$BOOST_VER\
   libboost-date-time$BOOST_VER\
@@ -122,7 +127,8 @@ RUN apt-get update &&\
   sqlite3\
   wget\
   zip\
-  libfreetype6 &&\
+  libfreetype6\
+  libcairo2 &&\
   apt-get clean -y
 
 
@@ -132,7 +138,7 @@ RUN dpkg -i /tmp/RDKit-*.deb && rm -f /tmp/*.deb
 ENV RDBASE=/usr/share/RDKit
 
 # since the 2023 builds cpack seems to putting things under site-packages rather than dist-packages 
-ENV PYTHONPATH=/usr/lib/python3.9/site-packages
+ENV PYTHONPATH=/usr/lib/python3.13/site-packages
 
 WORKDIR /
 
@@ -167,7 +173,8 @@ RUN apt-get update &&\
   libboost-atomic$BOOST_VER\
   libboost-iostreams$BOOST_VER\
   libexpat1\
-  libfreetype6 &&\
+  libfreetype6\
+  libcairo2 &&\
   apt-get clean -y
 
 COPY --from=build /rdkit/Code/JavaWrappers/gmwrapper/org.RDKit.jar /rdkit/Code/JavaWrappers/gmwrapper/libGraphMolWrap.so /rdkit/gmwrapper/
@@ -215,7 +222,8 @@ RUN apt-get update &&\
  libboost-atomic$BOOST_VER\
  libboost-iostreams$BOOST_VER\
  libexpat1\
- libfreetype6-dev &&\
+ libfreetype6-dev\
+ libcairo2 &&\
  apt-get clean -y
 
 RUN ln -s $(ls -d /usr/lib/jvm/java-$JAVA_VER-openjdk-*) /usr/lib/jvm/java-$JAVA_VER-openjdk
@@ -275,12 +283,14 @@ RUN apt-get update &&\
  libboost-thread$BOOST_VER\
  libboost-serialization$BOOST_VER\
  libboost-python$BOOST_VER\
+ libboost-numpy$BOOST_VER.0\
  libboost-regex$BOOST_VER\
  libboost-chrono$BOOST_VER\
  libboost-date-time$BOOST_VER\
  libboost-atomic$BOOST_VER\
  libboost-iostreams$BOOST_VER\
- libfreetype6\ 
+ libfreetype6\
+ libcairo2\ 
  postgresql-$POSTGRES_VER\
  postgresql-client-$POSTGRES_VER\
  postgresql-plpython3-$POSTGRES_VER\
@@ -313,7 +323,7 @@ ENV PATH=$PATH:/usr/lib/postgresql/$POSTGRES_VER/bin
 RUN mkdir -p "$PGDATA" && chown -R postgres:postgres "$PGDATA" && chmod 777 "$PGDATA"
 VOLUME /var/lib/postgresql/data
 
-ENV PYTHONPATH=/usr/lib/python3.9/site-packages
+ENV PYTHONPATH=/usr/lib/python3.13/site-packages
 
 COPY docker-entrypoint-cartridge.sh /usr/local/bin/docker-entrypoint.sh
 RUN ln -s usr/local/bin/docker-entrypoint.sh / # backwards compat
