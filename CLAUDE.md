@@ -14,6 +14,15 @@ Builds the `informaticsmatters/rdkit-{python3,java,tomcat,cartridge}-debian` ima
 
 Needs buildx with a docker-container builder (`docker buildx create --use`).
 
+On an amd64 host, arm64 builds also need QEMU emulation registered. It does not survive a reboot, so run this first
+if `docker buildx inspect` does not list `linux/arm64` (it runs a privileged container):
+
+```
+docker run --privileged --rm tonistiigi/binfmt --install arm64
+docker buildx stop   # the builder detects the new platform when it next starts
+docker buildx inspect --bootstrap
+```
+
 ```
 ./build-debian.sh                                              # both platforms, PUSHES to Docker Hub
 DOCKER_PLATFORM=linux/amd64 DOCKER_PUSH=false ./build-debian.sh  # quick local check, nothing pushed
